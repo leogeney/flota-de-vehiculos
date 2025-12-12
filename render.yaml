@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: flota de vehiculos
+    env: php
+    plan: free
+    region: oregon  # o virginia, frankfurt, singapore
+    branch: main
+    buildCommand: "./render-build.sh"
+    startCommand: "php artisan serve --host=0.0.0.0 --port=${PORT}"
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: LOG_LEVEL
+        value: error
+      - key: LOG_CHANNEL
+        value: stderr
+    disk:
+      name: storage
+      mountPath: /var/www/storage
+      sizeGB: 1
